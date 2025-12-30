@@ -1,0 +1,324 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>عصائر نوادر النكهة | مكة المكرمة</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Tajawal', sans-serif;
+            scroll-behavior: smooth;
+        }
+        /* تدرج ذهبي فاخر */
+        .luxury-gradient {
+            background: linear-gradient(135deg, #1a1a1a 0%, #2d2d2d 100%);
+        }
+        .gold-text {
+            color: #d4af37;
+        }
+        .gold-bg {
+            background-color: #d4af37;
+        }
+        .gold-border {
+            border-color: #d4af37;
+        }
+        .cart-badge {
+            position: absolute;
+            top: -8px;
+            right: -8px;
+            background: #d4af37;
+            color: #000;
+            border-radius: 50%;
+            padding: 2px 6px;
+            font-size: 0.75rem;
+            font-weight: bold;
+        }
+        .product-card:hover {
+            border: 1px solid #d4af37;
+        }
+        /* أيقونة حرف النون المدمجة مع شكل كأس */
+        .custom-logo-icon {
+            background: linear-gradient(135deg, #d4af37 0%, #f9e29b 100%);
+            width: 48px;
+            height: 48px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 50%;
+            border: 2px solid #1a1a1a;
+            box-shadow: 0 0 15px rgba(212, 175, 55, 0.4);
+            position: relative;
+        }
+        .logo-letter {
+            font-family: 'Tajawal', sans-serif;
+            font-size: 24px;
+            font-weight: 900;
+            color: #1a1a1a;
+            position: relative;
+            top: -2px;
+        }
+        /* حركة بسيطة للأيقونة لإعطاء طابع حيوي */
+        .custom-logo-icon:hover {
+            transform: rotate(10deg);
+            transition: transform 0.3s ease;
+        }
+    </style>
+</head>
+<body class="bg-zinc-50 text-gray-900">
+
+    <!-- Header -->
+    <header class="bg-black shadow-md sticky top-0 z-50 border-b border-yellow-700/30">
+        <div class="container mx-auto px-4 py-3 flex justify-between items-center">
+            <div class="flex items-center space-x-reverse space-x-3">
+                <!-- أيقونة اللوجو بحرف النون -->
+                <div class="custom-logo-icon">
+                    <span class="logo-letter">ن</span>
+                    <!-- نقطة النون مصممة كأنها رشة عصير أو حبة فاكهة -->
+                    <div class="absolute top-2 left-1/2 -translate-x-1/2 w-2 h-2 bg-black rounded-full border border-yellow-500"></div>
+                </div>
+                <h1 class="text-2xl font-bold gold-text">نوادر النكهة</h1>
+            </div>
+            
+            <nav class="hidden md:flex space-x-reverse space-x-6 font-medium">
+                <a href="#home" class="text-white hover:text-yellow-500 transition border-b-2 border-transparent hover:border-yellow-500">الرئيسية</a>
+                <a href="#products" class="text-white hover:text-yellow-500 transition border-b-2 border-transparent hover:border-yellow-500">قائمة العصائر</a>
+                <a href="#about" class="text-white hover:text-yellow-500 transition border-b-2 border-transparent hover:border-yellow-500">عن نوادرنا</a>
+                <a href="#contact" class="text-white hover:text-yellow-500 transition border-b-2 border-transparent hover:border-yellow-500">اتصل بنا</a>
+            </nav>
+
+            <div class="relative cursor-pointer group" onclick="toggleCart()">
+                <svg xmlns="http://www.w3.org/2000/svg" class="h-8 w-8 text-white group-hover:text-yellow-500 transition" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-2.293 2.293c-.63.63-.184 1.707.707 1.707H17m0 0a2 2 0 100 4 2 2 0 000-4zm-8 2a2 2 0 11-4 0 2 2 0 014 0z" />
+                </svg>
+                <span id="cart-count" class="cart-badge">0</span>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section id="home" class="luxury-gradient py-24 text-white text-center relative overflow-hidden">
+        <div class="container mx-auto px-4 relative z-10">
+            <h2 class="text-4xl md:text-6xl font-bold mb-6 gold-text">انتعاش الطبيعة في كل رشفة</h2>
+            <p class="text-xl mb-4 opacity-80">مكة المكرمة - الشرائع الخضراء</p>
+            <div class="flex flex-col md:flex-row justify-center items-center gap-4 mt-8">
+                <a href="#products" class="gold-bg text-black px-8 py-3 rounded-full font-bold text-lg shadow-lg hover:bg-yellow-600 transition">استعرض المنيو</a>
+                <a href="https://share.google/PB4U24sjmofji1SAs" target="_blank" class="bg-transparent border-2 gold-border gold-text px-8 py-3 rounded-full font-bold text-lg shadow-lg hover:bg-yellow-600 hover:text-black transition flex items-center">
+                    <span class="ml-2">📍</span> موقعنا على الخريطة
+                </a>
+            </div>
+        </div>
+        <div class="absolute top-0 left-0 w-full h-full opacity-10 pointer-events-none">
+            <div class="absolute top-10 left-10 w-32 h-32 rounded-full border-4 border-yellow-500"></div>
+            <div class="absolute bottom-10 right-10 w-48 h-48 rounded-full border-2 border-yellow-500"></div>
+        </div>
+    </section>
+
+    <!-- Info Banner -->
+    <div class="bg-black py-4 text-center border-b border-yellow-900">
+        <p class="gold-text font-medium px-4">📦 التوصيل حسب الموقع | 🥤 نوفر طلبات الجملة والحفلات والمناسبات</p>
+    </div>
+
+    <!-- Products Section -->
+    <section id="products" class="py-16 container mx-auto px-4">
+        <h3 class="text-3xl font-bold text-center mb-2">قائمة العصائر الطازجة</h3>
+        <div class="w-24 h-1 gold-bg mx-auto mb-6"></div>
+        <p class="text-center text-gray-500 mb-12 italic">اختر حجمك المفضل: وسط (8 ر.س) أو كبير (10 ر.س)</p>
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8" id="product-grid">
+            <!-- Products loaded via JS -->
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="bg-zinc-900 text-white py-16">
+        <div class="container mx-auto px-4 flex flex-col md:flex-row items-center">
+            <div class="md:w-1/2 mb-8 md:mb-0">
+                <img src="https://images.unsplash.com/photo-1613478223719-2ab802602423?auto=format&fit=crop&q=80&w=800" alt="عصائر طازجة" class="rounded-lg shadow-2xl border-2 gold-border">
+            </div>
+            <div class="md:w-1/2 md:pr-12">
+                <h3 class="text-3xl font-bold mb-6 gold-text">نوادر النكهة في مكة</h3>
+                <p class="text-lg text-gray-300 mb-4 text-justify">
+                    نفخر بتقديم أجود أنواع العصائر الطبيعية لعملائنا في مكة المكرمة. في "نوادر النكهة"، نعتمد على الفواكه الطازجة المختارة بعناية لتقديم تجربة طعم لا تُنسى.
+                </p>
+                <div class="bg-zinc-800 p-4 rounded-lg mb-6 border-r-4 gold-border">
+                    <p class="font-bold gold-text mb-2">خدمة المناسبات:</p>
+                    <p class="text-sm text-gray-400 italic">سواء كان حفل تخرج، زفاف، أو اجتماع عمل؛ نحن نكفيك عناء المشروبات بتشكيلة عصائر فاخرة تليق بضيوفك.</p>
+                </div>
+                <ul class="space-y-3">
+                    <li class="flex items-center"><span class="gold-text ml-2">●</span> فواكه طازجة يومياً</li>
+                    <li class="flex items-center"><span class="gold-text ml-2">●</span> تحضير فوري وبجودة عالية</li>
+                    <li class="flex items-center"><span class="gold-text ml-2">●</span> فرعنا بالشرائع الخضراء في خدمتكم</li>
+                </ul>
+            </div>
+        </div>
+    </section>
+
+    <!-- Cart Sidebar -->
+    <div id="cart-modal" class="fixed inset-0 bg-black bg-opacity-70 z-[60] hidden flex justify-end">
+        <div class="bg-white w-full max-w-md h-full shadow-xl flex flex-col">
+            <div class="p-6 border-b flex justify-between items-center bg-black text-white">
+                <h4 class="text-xl font-bold gold-text">سلة الطلبات</h4>
+                <button onclick="toggleCart()" class="text-2xl hover:text-yellow-500">&times;</button>
+            </div>
+            <div id="cart-items" class="flex-grow overflow-y-auto p-6 space-y-4">
+                <p id="empty-cart-msg" class="text-center text-gray-500 py-8">سلتك لا تزال فارغة</p>
+            </div>
+            <div class="p-6 border-t bg-gray-50">
+                <div class="flex justify-between mb-2 font-bold text-lg">
+                    <span>إجمالي الطلب:</span>
+                    <span id="cart-total" class="gold-text">0 ر.س</span>
+                </div>
+                <p class="text-xs text-gray-500 mb-4">* سيتم تأكيد سعر التوصيل عبر الواتساب.</p>
+                <button onclick="checkout()" class="w-full bg-green-700 text-white py-4 rounded-lg font-bold hover:bg-green-800 transition flex items-center justify-center shadow-lg">
+                    <span class="ml-2">💬</span> إرسال الطلب عبر الواتساب
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer id="contact" class="bg-black text-white py-12 border-t border-yellow-900">
+        <div class="container mx-auto px-4 grid grid-cols-1 md:grid-cols-3 gap-8 text-center md:text-right">
+            <div>
+                <div class="flex items-center justify-center md:justify-start space-x-reverse space-x-2 mb-4">
+                    <div class="w-8 h-8 gold-bg rounded-full flex items-center justify-center text-black font-bold">N</div>
+                    <h4 class="text-2xl font-bold gold-text">نوادر النكهة</h4>
+                </div>
+                <p class="text-gray-400 italic text-sm">عصائر طبيعية، جودة استثنائية، وأسعار مناسبة في مكة المكرمة.</p>
+            </div>
+            <div>
+                <h4 class="text-xl font-bold mb-4 gold-text">الموقع</h4>
+                <p class="text-gray-300">مكة المكرمة - حي الشرائع الخضراء</p>
+                <a href="https://share.google/PB4U24sjmofji1SAs" target="_blank" class="text-yellow-500 hover:underline inline-block mt-2">📍 خرائط جوجل</a>
+            </div>
+            <div>
+                <h4 class="text-xl font-bold mb-4 gold-text">الطلبات والاستفسارات</h4>
+                <p dir="ltr" class="mb-4 text-gray-300">050 561 3208</p>
+                <div class="flex justify-center md:justify-start">
+                    <a href="https://wa.me/966505613208" class="gold-bg text-black px-6 py-2 rounded-lg font-bold hover:bg-yellow-600 transition flex items-center shadow-lg">
+                        تواصل مباشر 💬
+                    </a>
+                </div>
+            </div>
+        </div>
+        <div class="text-center mt-12 pt-8 border-t border-zinc-800 text-gray-500">
+            <p>جميع الحقوق محفوظة &copy; 2025 عصائر نوادر النكهة</p>
+        </div>
+    </footer>
+
+    <script>
+        const products = [
+            { id: 1, name: "عصير برتقال", img: "https://images.unsplash.com/photo-1613478223719-2ab802602423?auto=format&fit=crop&q=80&w=400", desc: "برتقال طازج عصر يومي غني بفيتامين سي." },
+            { id: 2, name: "عصير مانجو", img: "https://images.unsplash.com/photo-1546173159-315724a31696?auto=format&fit=crop&q=80&w=400", desc: "مانجو طبيعية 100% قوام ثقيل ومذاق رائع." },
+            { id: 3, name: "عصير فراولة", img: "https://images.unsplash.com/photo-1551024709-8f23befc6f87?auto=format&fit=crop&q=80&w=400", desc: "فراولة منتقاة بعناية لانتعاش لا يقاوم." },
+            { id: 4, name: "عصير رمان", img: "https://images.unsplash.com/photo-1541334946626-d6216ba83caa?auto=format&fit=crop&q=80&w=400", desc: "عصير رمان طبيعي بارد ومفيد." },
+            { id: 5, name: "ليمون ونعناع", img: "https://images.unsplash.com/photo-1513558161293-cdaf765ed2fd?auto=format&fit=crop&q=80&w=400", desc: "المشروب الكلاسيكي المنعش للأيام الحارة." },
+            { id: 6, name: "عصير جوافة", img: "https://images.unsplash.com/photo-1534353473418-4cfa6c56fd38?auto=format&fit=crop&q=80&w=400", desc: "جوافة غنية بالطعم والقوام الفاخر." },
+            { id: 7, name: "كوكتيل نوادر", img: "https://images.unsplash.com/photo-1551024709-8f23befc6f87?auto=format&fit=crop&q=80&w=400", desc: "مزيج خاص من فواكه الموسم المختارة." },
+            { id: 8, name: "أفوكادو بالعسل", img: "https://images.unsplash.com/photo-1528498033373-3c6c08e93d79?auto=format&fit=crop&q=80&w=400", desc: "أفوكادو طازج يمدك بالطاقة والنشاط." }
+        ];
+
+        let cart = [];
+
+        function initProducts() {
+            const grid = document.getElementById('product-grid');
+            grid.innerHTML = products.map(p => `
+                <div class="bg-white rounded-xl shadow-lg overflow-hidden transform hover:scale-105 transition product-card border border-transparent">
+                    <img src="${p.img}" alt="${p.name}" class="w-full h-48 object-cover">
+                    <div class="p-4 text-center">
+                        <h4 class="text-xl font-bold mb-2">${p.name}</h4>
+                        <p class="text-gray-600 text-sm mb-4 h-10 overflow-hidden text-ellipsis">${p.desc}</p>
+                        
+                        <div class="flex flex-col space-y-2">
+                            <button onclick="addToCart(${p.id}, 'وسط', 8)" class="bg-zinc-100 text-black px-4 py-2 rounded-lg hover:bg-yellow-500 transition font-bold border border-yellow-600/20">
+                                وسط - 8 ر.س
+                            </button>
+                            <button onclick="addToCart(${p.id}, 'كبير', 10)" class="bg-black text-white px-4 py-2 rounded-lg hover:gold-bg hover:text-black transition font-bold border gold-border">
+                                كبير - 10 ر.س
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function addToCart(id, size, price) {
+            const product = products.find(p => p.id === id);
+            const cartKey = `${id}-${size}`;
+            const exists = cart.find(item => item.cartKey === cartKey);
+            
+            if(exists) {
+                exists.qty++;
+            } else {
+                cart.push({...product, cartKey, size, price, qty: 1});
+            }
+            updateCart();
+            
+            const count = document.getElementById('cart-count');
+            count.classList.add('scale-150');
+            setTimeout(() => count.classList.remove('scale-150'), 200);
+        }
+
+        function removeFromCart(cartKey) {
+            cart = cart.filter(item => item.cartKey !== cartKey);
+            updateCart();
+        }
+
+        function updateCart() {
+            const cartItems = document.getElementById('cart-items');
+            const cartCount = document.getElementById('cart-count');
+            const cartTotal = document.getElementById('cart-total');
+
+            const totalQty = cart.reduce((sum, item) => sum + item.qty, 0);
+            const totalPrice = cart.reduce((sum, item) => sum + (item.price * item.qty), 0);
+
+            cartCount.innerText = totalQty;
+            cartTotal.innerText = totalPrice + " ر.س";
+
+            if (cart.length === 0) {
+                cartItems.innerHTML = '<p class="text-center text-gray-500 py-8">سلتك لا تزال فارغة</p>';
+            } else {
+                cartItems.innerHTML = cart.map(item => `
+                    <div class="flex justify-between items-center border-b pb-2">
+                        <div class="flex items-center space-x-reverse space-x-3 text-right">
+                            <img src="${item.img}" class="w-12 h-12 rounded object-cover border gold-border">
+                            <div>
+                                <p class="font-bold text-sm">${item.name} (${item.size})</p>
+                                <p class="text-xs text-gray-500">${item.qty} × ${item.price} ر.س</p>
+                            </div>
+                        </div>
+                        <button onclick="removeFromCart('${item.cartKey}')" class="text-red-600 font-bold text-2xl p-2 hover:bg-red-50 rounded-full transition">&times;</button>
+                    </div>
+                `).join('');
+            }
+        }
+
+        function toggleCart() {
+            document.getElementById('cart-modal').classList.toggle('hidden');
+        }
+
+        function checkout() {
+            if (cart.length === 0) {
+                alert("يرجى اختيار عصائرك المفضلة أولاً!");
+                return;
+            }
+            let message = "*طلب جديد من عصائر نوادر النكهة*\n";
+            message += "الشرائع الخضراء - مكة\n\n";
+            
+            cart.forEach(item => {
+                message += `• ${item.name} [${item.size}] (${item.qty}) = ${item.price * item.qty} ر.س\n`;
+            });
+            
+            message += `\n*إجمالي القيمة: ${document.getElementById('cart-total').innerText}*\n`;
+            message += "\n*يرجى تحديد رسوم التوصيل بناءً على موقعي.*\n";
+            message += "*موقعي:* [يرجى إرسال الموقع أو الحي هنا]";
+            
+            const whatsappUrl = `https://wa.me/966505613208?text=${encodeURIComponent(message)}`;
+            window.open(whatsappUrl, '_blank');
+        }
+
+        window.onload = initProducts;
+    </script>
+</body>
+</html>
